@@ -50,6 +50,14 @@ function CountUp({
   );
 }
 
+const heroImages = [
+  "/hero-termal-kamera.webp",
+  "/tadilat-tamirat.webp",
+  "/dogalgaz-kalorifer.webp",
+  "/petek-temizleme.webp",
+  "/yagmur-suyu-tesisati.webp",
+];
+
 const services: Service[] = [
   {
     tag: "KAÇAK TESPİTİ",
@@ -118,7 +126,18 @@ const reviews = [
 
 export default function Home() {
   const [activeService, setActiveService] = useState<Service>(services[0]);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) =>
+        prev === heroImages.length - 1 ? 0 : prev + 1
+      );
+    }, 6000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <main className="min-h-screen bg-[#f8fbff] text-slate-900">
@@ -129,10 +148,18 @@ export default function Home() {
           </h1>
 
           <div className="hidden gap-8 text-sm font-semibold text-slate-600 md:flex">
-            <a href="#" className="transition hover:text-blue-600">Anasayfa</a>
-            <a href="#hizmetler" className="transition hover:text-blue-600">Hizmetler</a>
-            <a href="#" className="transition hover:text-blue-600">Hakkımızda</a>
-            <a href="#iletisim" className="transition hover:text-blue-600">İletişim</a>
+            <a href="#" className="transition hover:text-blue-600">
+              Anasayfa
+            </a>
+            <a href="#hizmetler" className="transition hover:text-blue-600">
+              Hizmetler
+            </a>
+            <a href="#yorumlar" className="transition hover:text-blue-600">
+              Yorumlar
+            </a>
+            <a href="#iletisim" className="transition hover:text-blue-600">
+              İletişim
+            </a>
           </div>
 
           <div className="hidden md:block">
@@ -155,10 +182,18 @@ export default function Home() {
         {mobileMenuOpen && (
           <div className="border-t border-slate-200 bg-white px-5 py-5 md:hidden">
             <div className="grid gap-4 text-sm font-bold text-slate-700">
-              <a href="#" onClick={() => setMobileMenuOpen(false)}>Anasayfa</a>
-              <a href="#hizmetler" onClick={() => setMobileMenuOpen(false)}>Hizmetler</a>
-              <a href="#" onClick={() => setMobileMenuOpen(false)}>Hakkımızda</a>
-              <a href="#iletisim" onClick={() => setMobileMenuOpen(false)}>İletişim</a>
+              <a href="#" onClick={() => setMobileMenuOpen(false)}>
+                Anasayfa
+              </a>
+              <a href="#hizmetler" onClick={() => setMobileMenuOpen(false)}>
+                Hizmetler
+              </a>
+              <a href="#yorumlar" onClick={() => setMobileMenuOpen(false)}>
+                Yorumlar
+              </a>
+              <a href="#iletisim" onClick={() => setMobileMenuOpen(false)}>
+                İletişim
+              </a>
               <a
                 href="tel:05075997391"
                 className="mt-2 rounded-xl bg-orange-500 px-5 py-3 text-center font-bold text-white"
@@ -170,124 +205,86 @@ export default function Home() {
         )}
       </nav>
 
-      <section className="relative overflow-hidden py-14 md:py-20">
-        <div className="absolute left-0 top-20 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl md:h-96 md:w-96"></div>
-        <div className="absolute right-0 top-40 h-72 w-72 rounded-full bg-orange-100/70 blur-3xl md:h-96 md:w-96"></div>
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 md:px-6 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+      <section className="relative h-[620px] overflow-hidden md:h-[760px]">
+        {heroImages.map((image, index) => (
+          <div
+            key={image}
+            className={`absolute inset-0 transition-all duration-1000 ${
+              index === currentSlide
+                ? "scale-100 opacity-100"
+                : "scale-110 opacity-0"
+            }`}
           >
-            <span className="inline-flex rounded-full bg-blue-100 px-4 py-2 text-sm font-bold text-blue-600">
-              7/24 Acil Servis
+            <Image
+              src={image}
+              alt="Tesisat hizmeti"
+              fill
+              priority={index === 0}
+              className="object-cover"
+            />
+          </div>
+        ))}
+
+        <div className="absolute inset-0 bg-[#02142d]/65"></div>
+
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-5 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl text-white"
+          >
+            <span className="inline-flex rounded-full bg-blue-500/20 px-4 py-2 text-sm font-bold text-blue-200 backdrop-blur">
+              7/24 ACİL TESİSAT SERVİSİ
             </span>
 
-            <h1 className="mt-7 text-4xl font-black leading-tight text-slate-950 md:mt-8 md:text-6xl">
+            <h1 className="mt-6 text-4xl font-black leading-tight md:text-7xl">
               Termal Kamera ile
-              <span className="text-blue-500"> Kırmadan </span>
-              Kaçak Tespiti
+              <span className="text-orange-400">
+                {" "}Kırmadan Kaçak Tespiti
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 md:mt-6 md:text-lg md:leading-8">
-              Su kaçağı tespiti, tesisat tamiri ve yenileme, doğalgaz tesisatı,
-              kalorifer sistemleri, yağmur suyu tesisatı, petek temizleme,
-              tadilat ve tamirat işlemlerinde profesyonel çözümler.
+            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-200 md:text-xl md:leading-9">
+              Su kaçağı tespiti, tesisat tamiri ve yenileme, doğalgaz
+              tesisatı, kalorifer sistemleri, petek temizleme ve tadilat
+              hizmetlerinde profesyonel çözümler.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="tel:05075997391"
-                className="rounded-xl bg-orange-500 px-8 py-4 text-center font-bold text-white shadow-xl shadow-orange-500/25 transition hover:bg-orange-600"
+                className="rounded-xl bg-orange-500 px-8 py-4 text-center font-bold text-white transition hover:bg-orange-600"
               >
                 📞 Hemen Ara
               </a>
 
               <a
                 href="https://wa.me/905075997391"
-                className="rounded-xl bg-green-500 px-8 py-4 text-center font-bold text-white shadow-xl shadow-green-500/20 transition hover:bg-green-600"
+                className="rounded-xl bg-green-500 px-8 py-4 text-center font-bold text-white transition hover:bg-green-600"
               >
                 WhatsApp
               </a>
             </div>
-
-            <div className="mt-8 grid gap-3 text-sm font-semibold text-slate-600 sm:grid-cols-3 md:mt-10">
-              <div>🛡️ Garantili İşçilik</div>
-              <div>⏱️ 7/24 Hizmet</div>
-              <div>👨‍🔧 Uzman Ekip</div>
-            </div>
           </motion.div>
+        </div>
 
-          <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
-            className="rounded-[28px] border border-slate-200 bg-white p-4 shadow-2xl shadow-blue-100 md:rounded-[32px] md:p-6"
-          >
-            <div className="mb-5 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-black tracking-[0.25em] text-blue-500 md:text-sm md:tracking-[0.35em]">
-                  TERMAL KAMERA
-                </p>
-                <h3 className="text-xl font-black text-slate-950 md:text-2xl">
-                  Canlı Kaçak Analizi
-                </h3>
-              </div>
-
-              <div className="shrink-0 rounded-full bg-red-100 px-3 py-2 text-xs font-bold text-red-500 md:px-4 md:text-sm">
-                ● CANLI
-              </div>
-            </div>
-
-            <div className="relative h-[250px] overflow-hidden rounded-3xl border border-blue-100 bg-slate-950 md:h-[320px]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgba(249,115,22,0.95),transparent_14%),radial-gradient(circle_at_35%_60%,rgba(239,68,68,0.85),transparent_18%),radial-gradient(circle_at_70%_30%,rgba(34,197,94,0.75),transparent_18%),linear-gradient(135deg,#1e1b4b,#312e81,#0f172a)]"></div>
-              <div className="absolute inset-0 opacity-30 bg-[linear-gradient(to_right,rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[size:40px_40px] md:bg-[size:48px_48px]"></div>
-              <div className="absolute left-0 top-1/2 h-[3px] w-full animate-pulse bg-cyan-300 shadow-[0_0_25px_#22d3ee]"></div>
-
-              <motion.div
-                className="absolute inset-y-0 w-24 bg-cyan-300/20 blur-xl md:w-28"
-                animate={{ x: [-120, 520] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-              />
-
-              <div className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_30px_white] md:h-24 md:w-24">
-                <div className="absolute left-1/2 top-0 h-full w-[2px] -translate-x-1/2 bg-white/70"></div>
-                <div className="absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 bg-white/70"></div>
-              </div>
-
-              <div className="absolute left-4 top-4 rounded-xl bg-green-500 px-3 py-2 text-xs font-bold text-white md:left-6 md:top-6 md:px-4 md:text-sm">
-                SCAN ACTIVE
-              </div>
-
-              <div className="absolute bottom-4 left-4 rounded-2xl bg-slate-950/90 p-3 md:bottom-6 md:left-6 md:p-4">
-                <p className="text-xs text-slate-300 md:text-sm">Kaçak Noktası</p>
-                <p className="text-2xl font-black text-orange-400 md:text-3xl">38.4°C</p>
-              </div>
-            </div>
-
-            <div className="mt-5 grid grid-cols-3 gap-3 md:gap-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-3 md:p-4">
-                <p className="text-xs text-slate-500 md:text-sm">Tespit</p>
-                <p className="text-sm font-bold text-green-500 md:text-base">Bulundu</p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-3 md:p-4">
-                <p className="text-xs text-slate-500 md:text-sm">Sıcaklık</p>
-                <p className="text-sm font-bold text-orange-500 md:text-base">38.4°C</p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-3 md:p-4">
-                <p className="text-xs text-slate-500 md:text-sm">Durum</p>
-                <p className="text-sm font-bold text-blue-500 md:text-base">Aktif</p>
-              </div>
-            </div>
-
-            <div className="mt-5 h-3 rounded-full bg-gradient-to-r from-purple-600 via-red-500 to-yellow-300"></div>
-          </motion.div>
+        <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-3">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`h-3 rounded-full transition-all ${
+                currentSlide === index
+                  ? "w-10 bg-orange-400"
+                  : "w-3 bg-white/60"
+              }`}
+            />
+          ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pb-16 md:px-6 md:pb-20">
+      <section className="mx-auto max-w-7xl px-5 py-12 md:px-6 md:py-16">
         <div className="grid gap-6 rounded-[28px] border border-slate-200 bg-white p-6 shadow-xl shadow-blue-100/60 sm:grid-cols-2 md:grid-cols-4 md:p-8">
           <div>
             <h3 className="text-3xl font-black text-blue-500 md:text-4xl">
@@ -304,7 +301,9 @@ export default function Home() {
           </div>
 
           <div>
-            <h3 className="text-3xl font-black text-green-500 md:text-4xl">⏱️ 24/7</h3>
+            <h3 className="text-3xl font-black text-green-500 md:text-4xl">
+              ⏱️ 24/7
+            </h3>
             <p className="mt-2 text-slate-500">Acil Servis</p>
           </div>
 
@@ -349,7 +348,6 @@ export default function Home() {
                     fill
                     className="object-cover transition duration-700 group-hover:scale-110"
                   />
-
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent opacity-60"></div>
                 </div>
 
@@ -396,7 +394,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="h-fit rounded-[32px] border border-blue-100 bg-white p-6 shadow-2xl shadow-blue-100 lg:sticky lg:top-28 md:p-8"
+            className="h-fit rounded-[32px] border border-blue-100 bg-white p-6 shadow-2xl shadow-blue-100 md:p-8 lg:sticky lg:top-28"
           >
             <div className="relative h-48 overflow-hidden rounded-3xl md:h-56">
               <Image
@@ -486,7 +484,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-24">
+      <section id="yorumlar" className="mx-auto max-w-7xl px-5 py-16 md:px-6 md:py-24">
         <div className="mb-12 md:mb-14">
           <span className="text-sm font-black tracking-[0.2em] text-blue-500 md:tracking-[0.3em]">
             MÜŞTERİ YORUMLARI
